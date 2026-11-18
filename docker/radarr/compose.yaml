@@ -8,7 +8,10 @@ services:
     security_opt:
       - apparmor:unconfined
     environment:
-      TZ: Europe/Zagreb
+      - TZ=Europe/Zagreb
+      - PUID=1000
+      - PGID=100
+      - UMASK=002
     volumes:
       - data:/config
       - /mnt/media/movies/igrani:/movies

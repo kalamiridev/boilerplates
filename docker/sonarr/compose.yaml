@@ -8,9 +8,10 @@ services:
     security_opt:
       - apparmor:unconfined
     environment:
-      PUID: 1026
-      PGID: 100
-      TZ: Europe/Zagreb
+      - TZ=Europe/Zagreb
+      - PUID=1000
+      - PGID=100
+      - UMASK=002
     volumes:
       - data:/config
       - /mnt/media/tvshows:/tv
