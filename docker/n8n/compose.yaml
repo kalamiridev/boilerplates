@@ -18,7 +18,7 @@ services:
     network_mode: bridge
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ./data:/home/node/.n8n
+      - ./data:/root/.n8n
       - ./files:/files
     environment:
       N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
@@ -32,6 +32,7 @@ services:
       N8N_SECURE_COOKIE: true
       N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE: true
       N8N_REINSTALL_MISSING_PACKAGES: true
+      N8N_UNVERIFIED_PACKAGES_ENABLED: true
       TZ: ${TZ}
       DB_TYPE: postgresdb
       DB_POSTGRESDB_DATABASE: n8n
