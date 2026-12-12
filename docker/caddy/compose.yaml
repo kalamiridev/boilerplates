@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: ghcr.io/caddybuilds/caddy-cloudflare:2.11.4
+    image: ghcr.io/caddybuilds/caddy-cloudflare:2.11.6
     container_name: caddy
     command: ["caddy", "run", "--config", "/etc/caddy/config.json"]
     env_file:

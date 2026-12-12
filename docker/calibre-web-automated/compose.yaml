@@ -1,6 +1,6 @@
 services:
   app:
-    image: crocodilestick/calibre-web-automated:V3.1.4
+    image: crocodilestick/calibre-web-automated:v4.0.8
     container_name: calibre-web-automated
     restart: unless-stopped
     healthcheck:
@@ -17,6 +17,8 @@ services:
       PUID: 1026
       PGID: 100
       TZ: Europe/Zagreb
+      # Knjižnica je NFS s NAS-a (192.168.99.105:/volume1/biblioteka); CWA 4 to traži za NFS/SMB.
+      NETWORK_SHARE_MODE: "true"
     volumes:
       - data:/config:rw
       - /mnt/biblioteka/ingest:/cwa-book-ingest:rw
