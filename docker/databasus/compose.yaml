@@ -1,0 +1,29 @@
+services:
+  databasus:
+    # Nasljednik Postgresusa. Podaci Postgresusa se ne prenose: baze, storage i notifieri
+    # se ponovno unose u sučelju (https://databasus.com/installation, "Migrating from Postgresus").
+    image: databasus/databasus:v3.79.0
+    container_name: databasus
+    healthcheck:
+      test: timeout 10s bash -c ':> /dev/tcp/127.0.0.1/4005' || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    environment:
+      IS_DISABLE_ANONYMOUS_TELEMETRY: "true"
+    ports:
+      - 4006:4005
+    volumes:
+      - /opt/databasus:/databasus-data:rw
+    networks:
+      - default
+    restart: unless-stopped
+
+# Fiksna mreža, da pg_hba.conf na db-u može pustiti samo nju:
+# host all all 172.30.0.0/24 scram-sha-256
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
