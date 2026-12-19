@@ -4,7 +4,7 @@ volumes:
     name: spoolman_data
 services:
   app:
-    image: ghcr.io/donkie/spoolman:0.22
+    image: ghcr.io/donkie/spoolman:0.27.1
     container_name: spoolman
     hostname: spoolman
     security_opt:
