@@ -45,6 +45,8 @@ services:
       #OAUTH_CLIENT_ID: clientID
       #OAUTH_CLIENT_SECRET: clientSECRET
       PUBLIC_MAIN_DOMAIN: ${PUBLIC_MAIN_DOMAIN}
+      # Javno dostupno (url.kalamiri.com): novi racuni samo rucno, bez javne registracije.
+      PUBLIC_ALLOW_REGISTRATION: "false"
     ports:
       - 8296:3000
     restart: unless-stopped
