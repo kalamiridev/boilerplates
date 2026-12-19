@@ -1,7 +1,33 @@
 ---
+# Upstream (github.com/heyitswit/nah.pet, ranije anhostfr) vise ne objavljuje javni image,
+# pa se gradi lokalno iz pinanog commita. Novi commit: promijeniti sha u context i tag u image.
+# localhost/ prefiks: pull nikad ne ode na Docker Hub, image postoji samo lokalno.
 services:
   nahpet:
-    image: ghcr.io/anhostfr/nah.pet:main
+    image: localhost/nah.pet:7c5f3f3
+    pull_policy: missing
+    build:
+      context: https://github.com/heyitswit/nah.pet.git#7c5f3f357e53d94785b3f5d7266c8a8798431638
+      # Upstream Dockerfile uz izmjene: pnpm pinan na 10 (pnpm 11 odbija build zbog
+      # neodobrenih install skripti), build skripte dopustene samo za prisma i esbuild,
+      # prisma generate iz projektove Prisme 6.19 (pnpm dlx povlaci Prismu 8 bez generate),
+      # a url baze vracen u schema.prisma umjesto prisma.config.ts (to cita tek Prisma 7;
+      # bez toga ni `prisma migrate deploy` pri startu ne radi).
+      dockerfile_inline: |
+        FROM node:22-alpine
+        WORKDIR /app
+        RUN npm install -g pnpm@10
+        COPY package.json ./
+        RUN npm pkg set "pnpm.onlyBuiltDependencies[]=prisma" "pnpm.onlyBuiltDependencies[]=@prisma/client" "pnpm.onlyBuiltDependencies[]=@prisma/engines" "pnpm.onlyBuiltDependencies[]=esbuild" && pnpm install
+        COPY . .
+        RUN sed -i '/provider = "postgresql"/a \  url      = env("DATABASE_URL")' prisma/schema.prisma && rm prisma.config.ts && grep -A2 "^datasource" prisma/schema.prisma
+        RUN apk add --no-cache openssl
+        ARG DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
+        ENV DATABASE_URL=$$DATABASE_URL
+        RUN pnpm exec prisma generate
+        RUN pnpm run build
+        EXPOSE 3000
+        CMD [ "node", "./build/index.js" ]
     container_name: nahpet
     healthcheck:
       test: ["CMD-SHELL", "nc -z 127.0.0.1 3000 || exit 1"]
