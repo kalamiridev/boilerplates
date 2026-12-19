@@ -1,6 +1,6 @@
 services:
   semaphore:
-    image: semaphoreui/semaphore:v2.19.14
+    image: semaphoreui/semaphore:v2.20.26
     container_name: semaphore
     restart: unless-stopped
     ports:
